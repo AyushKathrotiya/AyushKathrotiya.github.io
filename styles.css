@@ -132,7 +132,7 @@ main,header,footer{position:relative;z-index:1}
 .portrait .shape{position:absolute;inset:12% 3% auto 3%;aspect-ratio:1;background:var(--grad);border-radius:var(--shape-r);box-shadow:0 0 120px 10px color-mix(in srgb,var(--a1) 30%,transparent)}
 :root[data-skin="sunset"] .portrait .shape,:root[data-skin="glacier"] .portrait .shape{aspect-ratio:auto;inset:14% 6% 0 6%}
 :root[data-skin="nebula"] .portrait .shape{transform:rotate(-5deg)}
-.portrait .ring{position:absolute;inset:6% -2% auto -2%;aspect-ratio:1;border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:50%;animation:spin 40s linear infinite}
+.portrait .ring{position:absolute;inset:6% -2% auto -2%;aspect-ratio:1;border:1.5px dashed color-mix(in srgb,var(--a1) 60%,transparent);border-radius:50%;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--a1) 45%,transparent));animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .portrait img{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.3))}
 .badge{position:absolute;display:flex;align-items:center;gap:.5rem;padding:.55rem .8rem;border-radius:12px;background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);font:500 .74rem var(--mono);box-shadow:0 12px 30px rgba(0,0,0,.25);white-space:nowrap;transition:transform .35s var(--ease),border-color .3s}
