@@ -839,3 +839,37 @@ body.hide-cursor,body.hide-cursor *,body.hide-cursor *::before,body.hide-cursor 
 .bt-donut li i{width:1.2cqw;height:1.2cqw;border-radius:.3cqw}
 .bt-donut li i.a{background:var(--bt)}.bt-donut li i.b{background:var(--bt-gold)}.bt-donut li i.c{background:#94a3b8}
 @media (prefers-reduced-motion:reduce){.hcard:hover .bt-bars .bt-cols span{animation:none}.hcard:hover .bt-app{transform:none}}
+
+/* ---------- leadership layout C: gradient identity panel + role list ---------- */
+.glance.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.4rem;padding:1rem 1.4rem;margin-bottom:clamp(1.5rem,3vw,2.4rem)}
+.glance.strip .g-head{grid-column:1/-1;margin-bottom:.2rem}
+.glance.strip .g-row{border-bottom:0;grid-template-columns:2.8rem minmax(0,1fr)}
+.glance.strip .g-row b{font-size:2.3rem}
+@media (max-width:1000px){.glance.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.glance.strip{grid-template-columns:1fr}.glance.strip .g-row{border-bottom:1px solid var(--line)}.glance.strip .g-row:last-child{border-bottom:0}}
+.lc-list{display:grid;gap:clamp(1rem,2vw,1.4rem)}
+.lc{display:grid;grid-template-columns:17rem minmax(0,1fr);border-radius:calc(var(--r) + 8px);overflow:hidden;border:1px solid var(--line);background:var(--card);transition:border-color .35s,transform .45s var(--ease)}
+.lc:hover{border-color:color-mix(in srgb,var(--a1) 45%,transparent);transform:translateY(-4px)}
+.lc-panel{position:relative;padding:1.4rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;background:linear-gradient(160deg,color-mix(in srgb,var(--a2) 40%,var(--bg)),color-mix(in srgb,var(--a1) 22%,var(--bg)));overflow:hidden;isolation:isolate}
+.lc-wm{position:absolute;right:-30%;bottom:-25%;width:95%;opacity:.16;z-index:-1;border-radius:50%;transition:transform 1s var(--ease),opacity .4s}
+.lc:hover .lc-wm{transform:rotate(-12deg) scale(1.08);opacity:.24}
+.lc-panel h3{margin:.9rem 0 .2rem;font-size:1.3rem;font-weight:700;line-height:1.2}
+.lc-logo{display:block;width:58px;height:58px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.3);transition:transform .5s var(--ease)}
+.lc-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.lc-logo.tile{border-radius:14px}
+.lc-logo.ic{display:grid;place-items:center;background:var(--grad);color:var(--on-accent)}
+.lc:hover .lc-logo{transform:rotate(-8deg) scale(1.08)}
+.lc-stats{display:flex;gap:1.2rem;flex-wrap:wrap}
+.lc-stats b{display:block;font:var(--display-weight) 1.7rem/1 var(--display);font-style:var(--display-style)}
+.lc-stats span{font:500 .66rem var(--mono);color:var(--mute)}
+.lc-roles{padding:1.3rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
+.lc-roles > ul:first-child{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.lc-item{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:1rem;align-items:start;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.lc-item:last-child{border-bottom:0;padding-bottom:0}
+.lc-item .o-year{justify-self:start;margin-top:.2rem}
+.lc-item p{margin:.3rem 0 0;color:var(--mute);font-size:.92rem}
+.lc-roles .tags{margin-top:auto}
+.lc:hover .o-co{border-color:color-mix(in srgb,var(--a1) 50%,transparent)}
+.lc:hover .o-subjects span{border-color:color-mix(in srgb,var(--a1) 40%,transparent)}
+:root[data-skin="glacier"] .lc,:root[data-skin="glacier"] .lc-logo{border-radius:0}
+@media (max-width:820px){.lc{grid-template-columns:1fr}.lc-panel{flex-direction:row;align-items:flex-end;flex-wrap:wrap}.lc-item{grid-template-columns:1fr;gap:.4rem}}
