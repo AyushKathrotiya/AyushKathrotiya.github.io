@@ -7,7 +7,7 @@
   --a1:#7cf5d6; --a2:#8b7bff; --a3:#3d7bff;
   --on-accent:#0b1020; --stage:#060914; --paper:#e8f0ff;
   --shape-r:42% 58% 55% 45% / 46% 40% 60% 54%; --r:14px;
-  --glow:.32; --glow-blend:screen; --glow-cursor:.5;
+  --glow:.17; --glow-blend:screen; --glow-cursor:.5;
   --display:"Sora","Arial Black",sans-serif; --display-weight:800; --display-style:normal; --display-track:-.04em;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -884,3 +884,4 @@ body.hide-cursor,body.hide-cursor *,body.hide-cursor *::before,body.hide-cursor 
 .hcard{border:1.5px solid color-mix(in srgb,var(--a1) 32%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 4%,transparent),0 18px 40px rgba(0,0,0,.28);transition:translate .45s var(--ease),border-color .3s,box-shadow .3s}
 .hcard:hover{border-color:color-mix(in srgb,var(--a1) 70%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--a1) 25%,transparent),0 24px 50px rgba(0,0,0,.35)}
 .h-end{border:1.5px dashed color-mix(in srgb,var(--a1) 40%,var(--line))}
+.lc-item .o-year{text-transform:none}
