@@ -949,3 +949,7 @@ body.hide-cursor,body.hide-cursor *,body.hide-cursor *::before,body.hide-cursor 
 .badge[data-go]:hover{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 16%,var(--bg))}
 .badge[data-go]:hover .b-go{translate:2px -2px;opacity:1}
 .badge[data-go]:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+
+/* badge tooltip */
+.badge[data-tip]::after{content:attr(data-tip) " →";position:absolute;left:50%;top:calc(100% + 8px);translate:-50% -4px;padding:.35rem .6rem;border-radius:8px;background:var(--a1);color:var(--on-accent);font:600 .68rem var(--mono);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,translate .25s var(--ease);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.badge[data-tip]:hover::after,.badge[data-tip]:focus-visible::after{opacity:1;translate:-50% 0}
