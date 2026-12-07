@@ -928,3 +928,17 @@ body.hide-cursor,body.hide-cursor *,body.hide-cursor *::before,body.hide-cursor 
   .rail-view::before,.rail-view::after{width:clamp(16px,3vw,48px)}
 }
 @media (max-width:759px){.rail-ctrl .rail-hint{display:none}.rail-ctrl .rail-btn{width:42px;height:42px}}
+
+/* ---------- education v2: consistent section heading, calmer card ---------- */
+.edu .edu-name{margin:0 0 .8rem}
+.edu .edu-name h3{font:700 clamp(1.4rem,2.6vw,2rem)/1.15 var(--body);letter-spacing:-.02em;margin:0}
+.edu .edu-logo{width:clamp(56px,6vw,72px);border-radius:14px}
+.edu p{font-size:.98rem}
+.cgpa{position:relative;display:flex;align-items:center;gap:1.6rem;margin-top:2rem;width:auto;padding:.4rem 0}
+.cgpa b{position:relative;display:inline-block;padding:.12em .32em;font-size:clamp(3.6rem,8vw,6rem);line-height:1}
+.cgpa .doodle{left:-.2rem;top:-.35rem;width:calc(var(--cgw,100%) + .6rem);height:calc(100% + .7rem)}
+.cgpa span{padding:0;line-height:1.5}
+.cg-num{position:relative;display:inline-block}
+.cg-num .doodle{position:absolute;left:-7%;top:-16%;width:114%;height:132%}
+.cgpa > .doodle{display:none}
+.about{align-items:center}
