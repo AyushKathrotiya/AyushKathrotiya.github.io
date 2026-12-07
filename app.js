@@ -354,7 +354,7 @@
     if (mode === 'arrow'){
       const a = add(`<div class="c-el c-arrow"><svg viewBox="0 0 30 30"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${css('--a1')}"/><stop offset="1" stop-color="${css('--a2')}"/></linearGradient></defs><path d="M3 3 L26 12 L15 15 L12 26 Z" fill="url(#cg)" stroke="${css('--bg')}" stroke-width="1.5" stroke-linejoin="round"/></svg><span></span></div>`);
       const lbl = $('span', a);
-      const xa = gsap.quickTo(a, 'x', { duration: .05 }), ya = gsap.quickTo(a, 'y', { duration: .05 });
+      const xa = gsap.quickTo(a, 'x', { duration: .02, ease: 'none' }), ya = gsap.quickTo(a, 'y', { duration: .02, ease: 'none' });
       on(window, 'mousemove', e => { xa(e.clientX - 3); ya(e.clientY - 3); });
       hoverCb.enter = () => { a.classList.add('hov'); gsap.to($('svg', a), { rotation: -18, scale: 1.25, duration: .3, ease: 'back.out(3)' }); };
       hoverCb.leave = () => { a.classList.remove('hov'); gsap.to($('svg', a), { rotation: 0, scale: 1, duration: .3 }); };
