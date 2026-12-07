@@ -143,7 +143,7 @@
   })();
 
   // split section titles into letters (keeps doodle svgs)
-  $$('[data-chars]').forEach(h => {
+  function splitTitles(){ $$('[data-chars]').forEach(h => {
     [...h.childNodes].forEach(n => {
       if (n.nodeType !== 3) return;
       const frag = document.createDocumentFragment();
@@ -156,7 +156,7 @@
       });
       h.replaceChild(frag, n);
     });
-  });
+  }); }
 
   /* ================= section navigation ================= */
   let lenisRef = null;
@@ -209,6 +209,8 @@
   let lastY = 0;
   ScrollTrigger.create({ onUpdate(self){ const y = self.scroll(), down = y > 300 && y > lastY; $('#nav').classList.toggle('hide', down); if (fab && panel && panel.hidden) fab.classList.toggle('away', down && innerWidth < 760); lastY = y; } });
 
+  const idle = fn => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 150));
+  function scrollFx(){ splitTitles();
   if (!reduce){
     $$('.reveal').forEach(el => gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
     $$('.sec-title').forEach(h => gsap.from($$('.ch', h), { yPercent: 100, opacity: 0, duration: .8, ease: 'expo.out', stagger: .02, scrollTrigger: { trigger: h, start: 'top 88%' } }));
@@ -232,6 +234,8 @@
     // badges float
     $$('.badge').forEach((b, i) => gsap.to(b, { y: i % 2 ? 10 : -10, duration: 2.4 + i * .4, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
   }
+  ScrollTrigger.refresh(); }
+  idle(scrollFx);
   // projects: a sideways strip. No scroll hijacking: move with the arrows, swipe, trackpad or drag.
   (function(){
     const track = $('#hTrack'), view = $('.rail-scroll'); if (!track) return;
@@ -271,13 +275,13 @@
   })();
   // marquee, speeds up with scroll velocity
   const mq = $('[data-marquee]');
-  if (mq && !reduce){
+  if (mq && !reduce) idle(() => {
     mq.innerHTML += mq.innerHTML;
     const tw = gsap.to(mq, { xPercent: -50, duration: 32, ease: 'none', repeat: -1 });
     let v = 0; ScrollTrigger.create({ onUpdate(s){ v = s.getVelocity(); } });
     gsap.ticker.add(() => { tw.timeScale(gsap.utils.interpolate(tw.timeScale(), 1 + Math.min(Math.abs(v) / 300, 6), .1)); v *= .9; });
     mq.addEventListener('mouseenter', () => gsap.to(tw, { timeScale: .2, duration: .4 }));
-  }
+  });
   // magnetic buttons + portrait tilt
   if (fine && !reduce){
     $$('.btn, .fab, .status').forEach(el => {
