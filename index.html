@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Caveat:wght@700&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=202612070220">
+<link rel="stylesheet" href="styles.css?v=202612070239">
 </head>
 <body>
 <div id="preboot" aria-hidden="true"></div>
@@ -207,10 +207,8 @@
     </div>
   </div>
   <div class="rail">
-    <div class="rail-line top"><div class="wrap"><span>~/projects</span><span class="rail-hint">use the arrows or swipe <svg class="ico"><use href="#i-arrow"/></svg></span></div></div>
+    <div class="rail-line top"><div class="wrap"><span>~/projects</span><div class="rail-ctrl"><span class="rail-hint">swipe or use the arrows</span><button class="rail-btn prev" type="button" aria-label="Previous project" data-cursor="Prev"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button><button class="rail-btn next" type="button" aria-label="Next project" data-cursor="Next"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div></div>
     <div class="rail-view">
-      <button class="rail-btn prev" type="button" aria-label="Previous project" data-cursor="Previous"><i></i><i></i><i></i><i></i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span class="mono">prev</span></button>
-      <button class="rail-btn next" type="button" aria-label="Next project" data-cursor="Next"><i></i><i></i><i></i><i></i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><span class="mono">next</span></button>
       <div class="rail-scroll" tabindex="0" aria-label="Projects, scroll sideways">
       <div class="h-track" id="hTrack">
         <article class="hcard" data-spot>
@@ -559,6 +557,6 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script defer src="app.js?v=202612070220"></script>
+<script defer src="app.js?v=202612070239"></script>
 </body>
 </html>
