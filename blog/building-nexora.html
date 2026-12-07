@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-skin="aurora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Building Nexora: matching brands with small creators · Ayush Kathrotiya</title>
+<meta name="description" content="How I built a creator and brand collaboration platform with React, Django REST and MySQL, and why the matching had to explain itself.">
+<link rel="canonical" href="https://ayushkathrotiya.github.io/blog/building-nexora.html">
+<meta name="author" content="Ayush Kathrotiya">
+<meta property="og:title" content="Building Nexora: matching brands with small creators · Ayush Kathrotiya">
+<meta property="og:description" content="How I built a creator and brand collaboration platform with React, Django REST and MySQL, and why the matching had to explain itself.">
+<meta property="og:url" content="https://ayushkathrotiya.github.io/blog/building-nexora.html">
+<meta property="og:image" content="https://ayushkathrotiya.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="blog.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Building Nexora: matching brands with small creators", "description": "How I built a creator and brand collaboration platform with React, Django REST and MySQL, and why the matching had to explain itself.", "datePublished": "2026-12-02", "author": {"@type": "Person", "name": "Ayush Kathrotiya", "url": "https://ayushkathrotiya.github.io/"}, "image": "https://ayushkathrotiya.github.io/assets/og.jpg", "mainEntityOfPage": "https://ayushkathrotiya.github.io/blog/building-nexora.html"}</script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="nav" id="nav"><div class="wrap"><nav class="nav-in" aria-label="Main">
+  <a class="logo" href="../"><b>AK</b><span>ayush.dev</span></a>
+  <div class="nav-links"><a href="../#about"><i>~/</i>about</a><a href="../#work"><i>~/</i>work</a><a href="../#experience"><i>~/</i>experience</a><a href="./"><i>~/</i>blog</a><a href="../#contact"><i>~/</i>contact</a></div>
+</nav><a class="status" href="../#contact"><span class="pulse"></span><span>Open to work</span></a></div></header>
+<main class="wrap article">
+  <a class="back" href="./">← All posts</a>
+  <p class="meta"><b>Full-stack</b><time datetime="2026-12-02">2 Dec 2026</time><span>5 min read</span></p>
+  <h1 class="disp">Building Nexora: matching brands with small creators</h1>
+  <p class="lede">How I built a creator and brand collaboration platform with React, Django REST and MySQL, and why the matching had to explain itself.</p>
+  <div class="prose">
+<p>Brands that work with micro and nano creators usually find them by scrolling Instagram and sending DMs. Creators, on the other side, rarely know what to charge. <strong>Nexora</strong> is my attempt to put both sides in one place: brands post campaigns, creators discover them, and the platform helps the two find each other.</p>
+
+<h2>The stack</h2>
+<p>The frontend is <strong>React</strong> with Vite. The backend is <strong>Django REST Framework</strong> on <strong>MySQL 8</strong>, with <strong>JWT</strong> for authentication. Everything runs in <strong>Docker</strong> for local development, and the deployment config targets Vercel for the frontend and Render for the API.</p>
+
+<h2>Matching that explains itself</h2>
+<p>A match score on its own is not very useful. If a brand sees "87% match" it still has to work out why. So every match in Nexora comes with its reasons, such as niche, audience and budget fit, which makes it easier to trust and easier to act on.</p>
+
+<h2>Swiping, because it is fast</h2>
+<p>Creators browse campaigns the way they would browse a dating app: swipe right to apply, left to pass and up to save. It sounds like a gimmick, but it turns a long list into a quick decision per card, which suits people checking the app between shoots.</p>
+
+<h2>Everything after the match</h2>
+<p>Most of the work is what happens once a brand and a creator agree. Nexora has a collaboration workspace for each campaign, messaging with read receipts and quick replies, notifications, memberships with Razorpay payments, and analytics including a fair rate estimator so creators can price their work. An AI assistant powered by Gemini helps brands find creators from a one-sentence brief and gives creators pricing advice.</p>
+
+<h2>Building it in stages</h2>
+<p>I planned Nexora as a series of stages: architecture and roadmap first, then a clickable prototype with mock data, then the backend, profiles, campaigns and matching, the workspace and messaging, payments, analytics, and finally testing, security and deployment. Working this way meant there was always something running that I could show, and every stage had a clear definition of done.</p>
+
+<h2>What I took away</h2>
+<ul>
+  <li><strong>Design the data model early.</strong> Creator profiles, campaigns, applications and collaborations are all connected, and getting those tables right made every later feature easier.</li>
+  <li><strong>Explain the numbers.</strong> Any score you show a user should come with its reasons.</li>
+  <li><strong>Ship in slices.</strong> A working prototype at every stage beats a perfect plan.</li>
+</ul>
+<p>The repository is private, but I am happy to give a demo. <a href="../#contact">Get in touch</a>.</p>
+</div>
+  <div class="author"><img src="../assets/ayush-cutout-sm.webp" alt="" width="56" height="56"><div><b>Ayush Kathrotiya</b><span>Full-stack developer, Mumbai · open to full-time roles &amp; internships</span></div><a class="btn solid" href="../#contact">Get in touch</a></div>
+</main>
+<footer class="wrap b-foot"><a href="../">← ayushkathrotiya.github.io</a><span>© 2026 Ayush Kathrotiya · Mumbai</span></footer>
+</body>
+</html>

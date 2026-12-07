@@ -7,6 +7,8 @@
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const hasGsap = !!window.gsap;
+  const dropPreboot = () => { const p = document.getElementById('preboot'); if (p) p.remove(); };
+  if (!hasGsap || reduce) dropPreboot();
 
   /* ================= preferences ================= */
   const SKINS = [['aurora','Aurora','#7cf5d6'],['nebula','Nebula','#ff5fd2'],['sunset','Sunset','#ff8a5b'],['glacier','Glacier','#a5d8ff'],['daylight','Daylight','#6c5cff']];
@@ -616,6 +618,7 @@
     introCleanup();
     if (reduce || prefs.intro === 'off' || prefsIntroSkip){
       if (prefsIntroSkip){ prefsIntroSkip = false; setTimeout(() => { ScrollTrigger.refresh(); if (pendingHash){ goTo(pendingHash); pendingHash = null; } }, 300); }
+      dropPreboot();
       if (!reduce){ const tl = gsap.timeline(); heroIn(tl, 0); }
       return;
     }
@@ -624,7 +627,7 @@
     const tl = gsap.timeline({ paused: true, onComplete(){ introTicks.forEach(f => gsap.ticker.remove(f)); introTicks = []; cover.innerHTML = ''; document.body.classList.remove('locked'); if (lenis) lenis.start(); ScrollTrigger.refresh(); if (pendingHash){ goTo(pendingHash); pendingHash = null; } } });
     await INTRO_FX[prefs.intro](tl);
     if (my !== introToken){ tl.kill(); return; }
-    introTl = tl; tl.play();
+    introTl = tl; dropPreboot(); tl.play();
     // tap, click or any key skips the intro
     const skip = e => { if (introTl === tl && tl.progress() < 1){ tl.progress(1); } off(); };
     const off = () => { removeEventListener('pointerdown', skip); removeEventListener('keydown', skip); removeEventListener('wheel', skip); };

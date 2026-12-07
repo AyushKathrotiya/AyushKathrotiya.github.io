@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-skin="aurora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WakeFace: an alarm that only stops when it sees you awake · Ayush Kathrotiya</title>
+<meta name="description" content="A small PWA for iPhone that keeps ringing louder until the front camera sees your face, up close and with both eyes open.">
+<link rel="canonical" href="https://ayushkathrotiya.github.io/blog/wakeface-alarm.html">
+<meta name="author" content="Ayush Kathrotiya">
+<meta property="og:title" content="WakeFace: an alarm that only stops when it sees you awake · Ayush Kathrotiya">
+<meta property="og:description" content="A small PWA for iPhone that keeps ringing louder until the front camera sees your face, up close and with both eyes open.">
+<meta property="og:url" content="https://ayushkathrotiya.github.io/blog/wakeface-alarm.html">
+<meta property="og:image" content="https://ayushkathrotiya.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="blog.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WakeFace: an alarm that only stops when it sees you awake", "description": "A small PWA for iPhone that keeps ringing louder until the front camera sees your face, up close and with both eyes open.", "datePublished": "2026-11-29", "author": {"@type": "Person", "name": "Ayush Kathrotiya", "url": "https://ayushkathrotiya.github.io/"}, "image": "https://ayushkathrotiya.github.io/assets/og.jpg", "mainEntityOfPage": "https://ayushkathrotiya.github.io/blog/wakeface-alarm.html"}</script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="nav" id="nav"><div class="wrap"><nav class="nav-in" aria-label="Main">
+  <a class="logo" href="../"><b>AK</b><span>ayush.dev</span></a>
+  <div class="nav-links"><a href="../#about"><i>~/</i>about</a><a href="../#work"><i>~/</i>work</a><a href="../#experience"><i>~/</i>experience</a><a href="./"><i>~/</i>blog</a><a href="../#contact"><i>~/</i>contact</a></div>
+</nav><a class="status" href="../#contact"><span class="pulse"></span><span>Open to work</span></a></div></header>
+<main class="wrap article">
+  <a class="back" href="./">← All posts</a>
+  <p class="meta"><b>Web app</b><time datetime="2026-11-29">29 Nov 2026</time><span>3 min read</span></p>
+  <h1 class="disp">WakeFace: an alarm that only stops when it sees you awake</h1>
+  <p class="lede">A small PWA for iPhone that keeps ringing louder until the front camera sees your face, up close and with both eyes open.</p>
+  <div class="prose">
+<p>Snooze buttons are too easy to press half asleep. <strong>WakeFace</strong> is an alarm with no snooze: it keeps getting louder until the front camera sees your face up close, with both eyes open.</p>
+
+<h2>How it works</h2>
+<p>WakeFace is a web app that runs in Safari on iPhone. You add it to your Home Screen, set a time and leave it open on the charger. When the alarm goes off, it starts looking for your face. Face detection uses <strong>MediaPipe Face Landmarker</strong>, which finds the points of your face in the camera image so the app can tell whether your eyes are open and whether you are close enough.</p>
+<p>When it sees you properly awake, the whole screen turns white as a selfie flash and the alarm stops.</p>
+
+<h2>Why a web app</h2>
+<p>A Progressive Web App can be installed from a link, needs no App Store review and works offline once it is cached. The face model is bundled with the app, so no camera image ever leaves the phone.</p>
+
+<h2>What I learned</h2>
+<ul>
+  <li><strong>Phones are strict about background work.</strong> The app has to stay open on screen for the alarm to ring, so the setup screen tells you to keep it plugged in with volume and brightness up.</li>
+  <li><strong>On-device ML is practical.</strong> A landmark model running in the browser is fast enough for real-time checks.</li>
+</ul>
+<p>Try it on an iPhone: <a href="https://ayushkathrotiya.github.io/Wakeface/" target="_blank" rel="noopener">ayushkathrotiya.github.io/Wakeface</a>.</p>
+</div>
+  <div class="author"><img src="../assets/ayush-cutout-sm.webp" alt="" width="56" height="56"><div><b>Ayush Kathrotiya</b><span>Full-stack developer, Mumbai · open to full-time roles &amp; internships</span></div><a class="btn solid" href="../#contact">Get in touch</a></div>
+</main>
+<footer class="wrap b-foot"><a href="../">← ayushkathrotiya.github.io</a><span>© 2026 Ayush Kathrotiya · Mumbai</span></footer>
+</body>
+</html>
