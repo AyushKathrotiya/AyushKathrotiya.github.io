@@ -132,7 +132,7 @@
   // typed role line
   (function(){
     const el = $('#typed'); if (!el || reduce) return;
-    const words = ['full-stack developer', 'B.Sc. IT student · 2027', 'Python + SQL + React', 'team lead & organiser', 'open to work'];
+    const words = ['full-stack developer', 'B.Sc. IT student · 2027', 'Python + SQL + React', 'team lead & organiser', 'based in Mumbai'];
     let w = 0, i = words[0].length, del = true;
     setInterval(() => {
       const cur = words[w];
