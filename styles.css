@@ -971,3 +971,9 @@ body.hide-cursor,body.hide-cursor *,body.hide-cursor *::before,body.hide-cursor 
 /* cheaper aurora glow: soft radial gradients instead of a huge blur filter */
 .sky i{filter:none;background:radial-gradient(closest-side,var(--c,var(--a1)),transparent 100%)!important;opacity:calc(var(--glow) * 1.25)}
 .sky i:nth-child(1){--c:var(--a1)}.sky i:nth-child(2){--c:var(--a2)}.sky i:nth-child(3){--c:var(--a3)}
+
+/* "Get in touch" pill: clearly a button */
+.status.cta-pill{gap:.5rem;color:var(--a1);border-color:color-mix(in srgb,var(--a1) 55%,transparent);background:color-mix(in srgb,var(--a1) 10%,var(--bg));font-weight:600;transition:background .3s,color .3s,border-color .3s,box-shadow .3s}
+.status.cta-pill .go{width:.9em;height:.9em;transition:translate .3s var(--ease)}
+.status.cta-pill:hover{background:var(--a1);color:var(--on-accent);border-color:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 20%,transparent)}
+.status.cta-pill:hover .go{translate:2px -2px}
