@@ -977,3 +977,7 @@ body.hide-cursor,body.hide-cursor *,body.hide-cursor *::before,body.hide-cursor 
 .status.cta-pill .go{width:.9em;height:.9em;transition:translate .3s var(--ease)}
 .status.cta-pill:hover{background:var(--a1);color:var(--on-accent);border-color:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 20%,transparent)}
 .status.cta-pill:hover .go{translate:2px -2px}
+
+.sc-logo{width:56px;height:56px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .45s var(--ease)}
+.sc:hover .sc-logo{transform:rotate(-6deg) scale(1.06)}
+.sc .sc-lvl{display:inline-block;margin-bottom:.35rem;padding:.15rem .45rem;font-size:.62rem}
