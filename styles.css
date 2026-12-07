@@ -942,3 +942,10 @@ body.hide-cursor,body.hide-cursor *,body.hide-cursor *::before,body.hide-cursor 
 .cg-num .doodle{position:absolute;left:-7%;top:-16%;width:114%;height:132%}
 .cgpa > .doodle{display:none}
 .about{align-items:center}
+
+/* hero badges: look clickable */
+.badge[data-go]{border-color:color-mix(in srgb,var(--a1) 45%,var(--line));padding-right:.55rem}
+.badge .b-go{width:.95em;height:.95em;margin-left:.15rem;color:var(--a1);opacity:.8;transition:translate .3s var(--ease),opacity .3s}
+.badge[data-go]:hover{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 16%,var(--bg))}
+.badge[data-go]:hover .b-go{translate:2px -2px;opacity:1}
+.badge[data-go]:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
