@@ -981,3 +981,5 @@ body.hide-cursor,body.hide-cursor *,body.hide-cursor *::before,body.hide-cursor 
 .sc-logo{width:56px;height:56px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .45s var(--ease)}
 .sc:hover .sc-logo{transform:rotate(-6deg) scale(1.06)}
 .sc .sc-lvl{display:inline-block;margin-bottom:.35rem;padding:.15rem .45rem;font-size:.62rem}
+.lc-item .card-link{margin-top:.6rem}
+.lc-logo.tile img{object-fit:contain}
