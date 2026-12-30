@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Building Nexora: matching brands with small creators · Ayush Kathrotiya</title>
-<meta name="description" content="How I built a creator and brand collaboration platform with React, Django REST and MySQL, and why the matching had to explain itself.">
+<meta name="description" content="How I built a creator and brand collaboration platform with MySQL, and why the matching had to explain itself.">
 <link rel="canonical" href="https://ayushkathrotiya.github.io/blog/building-nexora.html">
 <meta name="author" content="Ayush Kathrotiya">
 <meta property="og:title" content="Building Nexora: matching brands with small creators · Ayush Kathrotiya">
-<meta property="og:description" content="How I built a creator and brand collaboration platform with React, Django REST and MySQL, and why the matching had to explain itself.">
+<meta property="og:description" content="How I built a creator and brand collaboration platform with MySQL, and why the matching had to explain itself.">
 <meta property="og:url" content="https://ayushkathrotiya.github.io/blog/building-nexora.html">
 <meta property="og:image" content="https://ayushkathrotiya.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="blog.css">
 <meta property="og:type" content="article">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Building Nexora: matching brands with small creators", "description": "How I built a creator and brand collaboration platform with React, Django REST and MySQL, and why the matching had to explain itself.", "datePublished": "2026-12-02", "author": {"@type": "Person", "name": "Ayush Kathrotiya", "url": "https://ayushkathrotiya.github.io/"}, "image": "https://ayushkathrotiya.github.io/assets/og.jpg", "mainEntityOfPage": "https://ayushkathrotiya.github.io/blog/building-nexora.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Building Nexora: matching brands with small creators", "description": "How I built a creator and brand collaboration platform with MySQL, and why the matching had to explain itself.", "datePublished": "2026-12-02", "author": {"@type": "Person", "name": "Ayush Kathrotiya", "url": "https://ayushkathrotiya.github.io/"}, "image": "https://ayushkathrotiya.github.io/assets/og.jpg", "mainEntityOfPage": "https://ayushkathrotiya.github.io/blog/building-nexora.html"}</script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -32,12 +32,12 @@
   <a class="back" href="./">← All posts</a>
   <p class="meta"><b>Full-stack</b><time datetime="2026-12-02">2 Dec 2026</time><span>5 min read</span></p>
   <h1 class="disp">Building Nexora: matching brands with small creators</h1>
-  <p class="lede">How I built a creator and brand collaboration platform with React, Django REST and MySQL, and why the matching had to explain itself.</p>
+  <p class="lede">How I built a creator and brand collaboration platform with MySQL, and why the matching had to explain itself.</p>
   <div class="prose">
 <p>Brands that work with micro and nano creators usually find them by scrolling Instagram and sending DMs. Creators, on the other side, rarely know what to charge. <strong>Nexora</strong> is my attempt to put both sides in one place: brands post campaigns, creators discover them, and the platform helps the two find each other.</p>
 
 <h2>The stack</h2>
-<p>The frontend is <strong>React</strong> with Vite. The backend is <strong>Django REST Framework</strong> on <strong>MySQL 8</strong>, with <strong>JWT</strong> for authentication. Everything runs in <strong>Docker</strong> for local development, and the deployment config targets Vercel for the frontend and Render for the API.</p>
+<p>I used Vite for the frontend, <strong>MySQL 8</strong> for storage and <strong>JWT</strong> for authentication. The deployment config targets Vercel for the frontend and Render for the API.</p>
 
 <h2>Matching that explains itself</h2>
 <p>A match score on its own is not very useful. If a brand sees "87% match" it still has to work out why. So every match in Nexora comes with its reasons, such as niche, audience and budget fit, which makes it easier to trust and easier to act on.</p>

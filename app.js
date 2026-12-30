@@ -43,7 +43,7 @@
   (function(){
     const tt = $('#tt'); if (!tt) return;
     const days = ['', 'Mon','Tue','Wed','Thu','Fri'], slots = ['9:00','10:00','11:00','12:00','2:00'];
-    const fill = {'0-1':'on:DBMS','0-3':'on2:Java','1-2':'on3:Lab','1-5':'on:Py','2-1':'on2:Net','2-4':'on:DBMS','3-3':'on3:Lab','3-2':'on:Py','4-5':'on2:SE','4-1':'on3:Club'};
+    const fill = {'0-1':'on:DBMS','0-3':'on2:SQL','1-2':'on3:Lab','1-5':'on:Py','2-1':'on2:Net','2-4':'on:DBMS','3-3':'on3:Lab','3-2':'on:Py','4-5':'on2:SE','4-1':'on3:Club'};
     days.forEach(d => { const el = document.createElement('div'); el.className = 'h'; el.textContent = d; tt.appendChild(el); });
     slots.forEach((s, r) => {
       const h = document.createElement('div'); h.className = 'h'; h.textContent = s; tt.appendChild(h);
@@ -132,7 +132,7 @@
   // typed role line
   (function(){
     const el = $('#typed'); if (!el || reduce) return;
-    const words = ['full-stack developer', 'B.Sc. IT student · 2027', 'Python + SQL + React', 'team lead & organiser', 'based in Mumbai'];
+    const words = ['full-stack developer', 'B.Sc. IT student · 2027', 'Python + SQL', 'team lead & organiser', 'based in Mumbai'];
     let w = 0, i = words[0].length, del = true;
     setInterval(() => {
       const cur = words[w];
@@ -276,7 +276,10 @@
   // marquee, speeds up with scroll velocity
   const mq = $('[data-marquee]');
   if (mq && !reduce) idle(() => {
-    mq.innerHTML += mq.innerHTML;
+    const items = mq.innerHTML;
+    const width = mq.offsetWidth;
+    const copies = width ? Math.ceil(Math.max(screen.width, innerWidth) / width) : 1;
+    mq.innerHTML = items.repeat(2 * copies);
     const tw = gsap.to(mq, { xPercent: -50, duration: 32, ease: 'none', repeat: -1 });
     let v = 0; ScrollTrigger.create({ onUpdate(s){ v = s.getVelocity(); } });
     gsap.ticker.add(() => { tw.timeScale(gsap.utils.interpolate(tw.timeScale(), 1 + Math.min(Math.abs(v) / 300, 6), .1)); v *= .9; });
@@ -538,7 +541,7 @@
       cover.innerHTML = '<div class="cbg" style="background:var(--stage)"></div><div class="wt"><div class="disp cn">' + nameHTML + '</div></div>';
       heroHide();
       const { c, ctx } = makeCanvas(cover);
-      const words = ['PYTHON','SQL','REACT','DJANGO','NEXT.JS','MYSQL','JAVA','TYPESCRIPT','DOCKER','JIRA','LEADERSHIP','TEAMWORK','DATA','APIs','FULL-STACK','NEXORA','CAMPUS CONNECT','ATELIER','WAKEFACE','8.55','MUMBAI','OPEN TO WORK','<code/>','{ }','git push'];
+      const words = ['PYTHON','SQL','MYSQL','TYPESCRIPT','JIRA','LEADERSHIP','TEAMWORK','DATA','APIs','FULL-STACK','NEXORA','CAMPUS CONNECT','ATELIER','WAKEFACE','8.55','MUMBAI','OPEN TO WORK','<code/>','{ }','git push'];
       const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2, fam = css('--mono') || 'monospace', stage = css('--stage'), a1 = css('--a1'), a2 = css('--a2'), paper = css('--paper');
       const S = Array.from({ length: innerWidth < 700 ? 90 : 150 }, () => ({ w: words[Math.floor(Math.random() * words.length)], x: (Math.random() - .5) * W * 2.4, y: (Math.random() - .5) * H * 2.4, z: Math.random(), hot: Math.random() < .2 ? 1 : Math.random() < .25 ? 2 : 0 }));
       const st = { v: .12, trail: .4, spawn: 1 }; let last = performance.now();
